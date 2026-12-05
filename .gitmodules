@@ -35,7 +35,7 @@
 	path = lib/interpret_prs
 	url = https://github.com/broccolimicro/interpret_prs.git
 [submodule "lib/parse_choy"]
-	path = lib/parse_choy
+	path = lib/parse_bok
 	url = https://github.com/broccolimicro/parse_choy.git
 [submodule "lib/parse_dot"]
 	path = lib/parse_dot
@@ -92,7 +92,7 @@
 	path = lib/parse_verilog
 	url = https://github.com/broccolimicro/parse_verilog.git
 [submodule "lib/choy"]
-	path = lib/choy
+	path = lib/bok
 	url = https://github.com/broccolimicro/choy.git
 [submodule "bin/studio"]
 	path = bin/studio
@@ -107,7 +107,7 @@
 	path = lib/interpret_gc
 	url = https://github.com/broccolimicro/interpret_gc.git
 [submodule "lib/interpret_choy"]
-	path = lib/interpret_choy
+	path = lib/interpret_bok
 	url = https://github.com/broccolimicro/interpret_choy.git
 [submodule "lib/verilog"]
 	path = lib/verilog
