@@ -3,10 +3,10 @@
 " Maintainer:	Ned Bingham
 " Latest Revision: 26 April 2025
 
-syn keyword	wFeatures func struct circ proto
+syn keyword	wFeatures func struct circ proto type interface
 syn keyword wInclude import
-syn keyword wControlFlow region while await if and or xor var
-syn keyword wTypes chan fixed ufixed bool
+syn keyword wControlFlow region when while until unless await if and or xor var
+syn keyword wTypes preal pint chan fixed ufixed bool wire
 syn keyword wTodo contained TODO FIXME NOTE DESIGN
 syn match   wLineComment "//.*$" contains=wTodo
 syn region  wBlockComment start="/\*" end="\*/" contains=wTodo
