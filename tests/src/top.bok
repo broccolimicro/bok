@@ -2,11 +2,11 @@ import "test/dataflow"
 import "test/wchb"
 import "test/serial"
 
-func sigmoid(fixed x) fixed {
+func sigmoid(fixed x) {
 	return x*x
 }
 
-
 func top() {
+	sigmoid(10)
 }
 

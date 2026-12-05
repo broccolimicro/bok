@@ -28,7 +28,7 @@ return, or the persistent state must be smuggled in through globals, implicit
 state machines, or a hidden scheduler that decides when the function "runs."
 All of these approaches obscure where state lives and when it changes.
 
-```choy
+```bok
 func counter() chan<int<32>> out {
     var int<32> count = 0  // reset
     while {
@@ -108,7 +108,7 @@ and enter a critical section. Instead, it synchronizes by sending a request and
 waiting for a response. Progress occurs only when the necessary communication
 can take place.
 
-```choy
+```bok
 func arbiter(chan<Req> a, chan<Req> b) chan<Grant> out {
 	while {
 		await a {

@@ -6,7 +6,7 @@ layout: post
 permalink: /
 ---
 
-```choy
+```bok
 func fetch(chan<void> Inc; chan<uint<32> > Jmp) chan<uint<32> > Addr {
 	var uint<32> pc = 0
 	while {

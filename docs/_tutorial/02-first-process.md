@@ -26,7 +26,7 @@ Let's create a process that receives numbers and emits the entire Collatz sequen
 > [!WARNING]
 > Bok does not yet have a true type system or support for templates. There is only a very basic set of types with manual bitwidths at the moment: `chan`, `fixed`, `ufixed`, `bool`.
 
-```choy
+```bok
 func Collatz(chan In, Out) {
 	var fixed value = 1
 	while {
@@ -80,9 +80,9 @@ top:Counter(chan)
 > [!WARNING]
 > Process instantiation is not yet functional, `top()` will be empty.
 
-Let's create a system that uses both a counter and our doubler. Update `top.ch`:
+Let's create a system that uses both a counter and our doubler. Update `top.bok`:
 
-```choy
+```bok
 func Counter(chan Out) {
 	var fixed count = 0
 

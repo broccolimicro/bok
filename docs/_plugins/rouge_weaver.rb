@@ -7,8 +7,8 @@ module Rouge
 		class Choy < RegexLexer
 			title "Choy"
 			desc "Choy / Bok language"
-			tag 'choy'
-			filenames '*.ch', '*.choy'
+			tag 'bok'
+			filenames '*.bok'
 
 			state :root do
 				# Line comments

@@ -51,15 +51,15 @@ This creates a new Bok module in the current directory.
 
 ## Step 3: Write Your First Program
 
-Create a file called `top.ch`:
+Create a file called `top.bok`:
 
 > [!WARNING]
 > Complex types are not yet supported. This is a currently working example, but it is not in-line with other documentation.
 >
 > TODO(edward.bingham) Update this example once the type system is in place.
 
-**top.ch**
-```choy
+**top.bok**
+```bok
 func Counter(chan Out) {
 	var fixed count = 0
 	
@@ -101,7 +101,7 @@ Compile your Choy program using Bok:
 bok build
 ```
 
-By default, `bok build` looks for `top.ch` in the root directory of the project,
+By default, `bok build` looks for `top.bok` in the root directory of the project,
 which is the directory that contains `bok.mod`. This will:
 1. Parse your program
 2. Synthesize it into Verilog (for data-level specifications)
@@ -155,6 +155,6 @@ Continue to [Building Your First Process](./first-process) to learn more.
 - **Channels** (`chan`) are used to send data between processes
 - **Function syntax**: `func name(chan Input1, Input2) chan Output` - input channels before return type, output channel as return type
 - **Variables** declared before the loop are initialized during reset
-- **`bok build`** compiles your Choy code into hardware (looks for `top.ch` by default)
+- **`bok build`** compiles your Choy code into hardware (looks for `top.bok` by default)
 - **Output files** are placed in `build/rtl/` for Verilog or `build/ckt/` for production rules
 - **`bok mod show`** lists all modules and functions in your project

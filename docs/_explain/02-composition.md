@@ -44,7 +44,7 @@ correct result.
 
 For example:
 
-```choy
+```bok
 a = 5
 b = 2
 c = a + b
@@ -60,7 +60,7 @@ when processes communicate or interact. Making parallelism explicit allows
 designers to reason about **coordination and communication** in a hardware
 system.
 
-```choy
+```bok
 a = 5 and b = 2
 ```
 
@@ -100,7 +100,7 @@ Choy separates these concepts with two distinct composition operators:
 programmer must guarantee that multiple paths are never ready at the same time.
 This enforces **deterministic behavior**.
 
-```choy
+```bok
 await channelA {
 	// handle A
 } or await channelB {
@@ -115,7 +115,7 @@ simultaneously, it is a design error.
 if multiple are ready, the hardware chooses arbitrarily. This allows
 **non-deterministic selection**.
 
-```choy
+```bok
 await requestA {
 	grantA+
 } xor await requestB {

@@ -21,8 +21,8 @@ In this final tutorial, you'll build a complete, functional circuit that combine
 
 We'll build a simple ALU (Arithmetic Logic Unit) component. First, let's define the types we'll need:
 
-```choy
-// alu.choy - A simple ALU implementation
+```bok
+// alu.bok - A simple ALU implementation
 
 // Operation type
 type opcode {
@@ -46,7 +46,7 @@ type alu_output {
 
 Now let's implement the ALU:
 
-```choy
+```bok
 func alu(chan<alu_input> input) chan<alu_output> output {
     var alu_input in
     var alu_output out
@@ -85,7 +85,7 @@ func alu(chan<alu_input> input) chan<alu_output> output {
 
 Let's create a test process that feeds the ALU:
 
-```choy
+```bok
 // Test harness that generates ALU operations
 func test_harness() chan<alu_input> alu_in {
     var alu_input test_input
@@ -130,7 +130,7 @@ func result_checker(chan<alu_output> alu_out) {
 
 Now let's wire everything together:
 
-```choy
+```bok
 // Complete ALU system
 func alu_system() {
     var chan<alu_input> test_to_alu
@@ -150,7 +150,7 @@ The `and` operator runs all three processes in parallel, with data flowing throu
 Compile your complete circuit:
 
 ```bash
-bok build alu.choy
+bok build alu.bok
 ```
 
 If there are errors, check:
@@ -163,7 +163,7 @@ If there are errors, check:
 See the complete system structure:
 
 ```bash
-bok show alu.choy -o alu-system.dot
+bok show alu.bok -o alu-system.dot
 ```
 
 Then render it:
@@ -177,7 +177,7 @@ dot -Tpng alu-system.dot -o alu-system.png
 Run a simulation to see the behavior:
 
 ```bash
-bok sim alu.choy
+bok sim alu.bok
 ```
 
 ## Step 8: Understanding the Design
@@ -194,7 +194,7 @@ Let's break down what we built:
 
 ### Add a Register File
 
-```choy
+```bok
 type register_file {
     int<16> regs[8]
 }
@@ -228,7 +228,7 @@ func register_file_unit(chan<alu_output> alu_out, chan<alu_input> feedback) {
 
 You can run multiple ALUs in parallel:
 
-```choy
+```bok
 func parallel_alu_system() {
     var chan<alu_input> input1, input2
     var chan<alu_output> output1, output2
@@ -254,7 +254,7 @@ func parallel_alu_system() {
 
 ### Pattern: Request-Response
 
-```choy
+```bok
 func server(chan<request> req, chan<response> resp) {
     var request r
     var response s
@@ -272,7 +272,7 @@ func server(chan<request> req, chan<response> resp) {
 
 ### Pattern: Pipeline with Feedback
 
-```choy
+```bok
 func pipeline_with_feedback(chan<input> in, chan<output> out) {
     var chan<feedback> fb
     

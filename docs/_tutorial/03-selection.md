@@ -19,8 +19,8 @@ programs demonstrating `if`, `await`, `or`, and `xor`.
 
 ## Step 1: Write a Deterministic Selection Program
 
-Create `select.ch`:
-```choy
+Create `select.bok`:
+```bok
 func MergeOr(chan InA, InB, Out) {
 	while {
 		await InA {
@@ -65,9 +65,9 @@ error: mutual exclusion violation
 
 ## Step 4: Write a Non-Deterministic Choice Program
 
-Create `non_deterministic.ch`:
+Create `non_deterministic.bok`:
 
-```choy
+```bok
 func NonDeterministic(chan ReqA, ReqB) {
 	while {
 		await ReqA {
@@ -98,9 +98,9 @@ Send requests on `ReqA` and `ReqB`:
 
 ## Step 6: Combine `await` with `if` and Parallel Composition
 
-Create `combined.ch`:
+Create `combined.bok`:
 
-```choy
+```bok
 func Combined(chan In, Out, Flag) {
 	var fixed x = 0
 	

@@ -87,7 +87,7 @@ Truthiness serves a different role.
 
 These are not the same question. For example,
 
-```choy
+```bok
 var bool error_flag
 // ... later ...
 if error_flag {
@@ -136,7 +136,7 @@ are valid.
 Some operators are **disjunctive**: they may produce a valid
 result as soon as enough information is available. For example, in:
 
-```choy
+```bok
 a == 0 || b == 0
 ```
 
@@ -159,13 +159,13 @@ valid.
 ## Conditioning on Validity vs Truthiness
 
 Suppose a process received a boolean over a channel.
-```choy
+```bok
 var chan<bool> C
 ```
 
 If you want to act when the value is true, use an `if` statement to check
 **truthiness**.
-```choy
+```bok
 if C {
 	count = count + 1
 }
@@ -173,7 +173,7 @@ if C {
 
 If you want to act when the value arrives, use an `await` statement to check
 **validity**.
-```choy
+```bok
 await C {
 	count = count + 1
 }
@@ -190,7 +190,7 @@ wire. Choy uses two built-in functions.
 Most of the time, this happens automatically. You only need to be explicit when
 mixing validity and logic in complex expressions.
 
-```choy
+```bok
 if valid(x) && y == 3 {
 	...
 }
@@ -198,7 +198,7 @@ if valid(x) && y == 3 {
 
 or
 
-```choy
+```bok
 await x & true(y == 3) {
 	...
 }
@@ -208,7 +208,7 @@ await x & true(y == 3) {
 
 Validity also allows parallel processes to synchronize without locks.
 
-```choy
+```bok
 var int<32> a, b, c
 a-, b-, c-
 (
@@ -227,7 +227,7 @@ a-, b-, c-
 
 This is equivalent to:
 
-```choy
+```bok
 a = 5
 b = 3
 c = a + b

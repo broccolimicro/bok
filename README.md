@@ -41,7 +41,7 @@ $ cd mychip
 $ bok mod init mychip
 ```
 
-Then add `src/top.ch` with the following.
+Then add `src/top.bok` with the following.
 ```
 func add(chan A, B; chan S) {
 	while {
@@ -68,12 +68,12 @@ $ bok build
 <a name="protocol_example"></a>
 ### Protocol Example
 
-Now we're going to edit `src/top.ch` putting the following at the top.
+Now we're going to edit `src/top.bok` putting the following at the top.
 ```
 import "buffer"
 ```
 
-Then we can create a new file `src/buffer.ch` with the following.
+Then we can create a new file `src/buffer.bok` with the following.
 ```
 func buffer(chan L, R) {
 	while {
@@ -273,14 +273,14 @@ Install
 
 ```bash
 mkdir -p ~/.vim/syntax
-cp choy.vim ~/.vim/syntax
+cp bok.vim ~/.vim/syntax
 ```
 
 Add this to `~/.vimrc`
 ```
-au BufRead,BufNewFile *.ch set filetype=choy
-au BufRead,BufNewFile *.cog set filetype=choy
-au! Syntax choy source ~/.vim/syntax/choy.vim
+au BufRead,BufNewFile *.bok set filetype=bok
+au BufRead,BufNewFile *.cog set filetype=bok
+au! Syntax bok source ~/.vim/syntax/bok.vim
 ```
 
 ### Run Tests
