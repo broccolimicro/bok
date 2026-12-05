@@ -8,7 +8,7 @@ layout: post
 
 Bok supports multiple different dialects or languages for different stages of the synthesis.
 
-**Choy (Wv)** Write your behavioral specifications in Choy. You behavior will then
+**Bok (Wv)** Write your behavioral specifications in Bok. You behavior will then
 be broken into processes and pipeline stages during synthesis. The semantics
 of the language is fairly similar to the Go language.
 

@@ -9,7 +9,7 @@
 - Use portable C++. Report errors in evaluated code through diagnostics so compilation can continue.
 - Pass inputs by value by default, including vectors expected to stay small. Pass large linked structures such as linked lists and maps, and vectors expected to grow large, by reference or pointer. Use a reference or pointer to const for input-only arguments, and a mutable reference or pointer for output or input/output arguments.
 - Use C++20 and indent with tabs. Match the surrounding code for brace placement, spacing, include order, and `std::` qualification. Both `and`/`or`/`not` and `&&`/`||`/`!` appear in the codebase.
-- Follow the naming of the API you are extending. `choy`, `sch`, and `phy` generally use PascalCase types and camelCase methods. `chp`, `petri`, `prs`, and `hse` generally use lowercase or snake_case, with exceptions in individual APIs.
+- Follow the naming of the API you are extending. `bok`, `sch`, and `phy` generally use PascalCase types and camelCase methods. `chp`, `petri`, `prs`, and `hse` generally use lowercase or snake_case, with exceptions in individual APIs.
 - Keep library code in its existing namespace. Put declarations in the matching `.h` and non-template definitions in the `.cpp` where that is the local pattern. Keep template definitions visible in headers. Use `#pragma once` for new headers.
 - Keep metaprogramming to a minimum. Prefer straightforward code and use templates where they serve a concrete purpose, such as extending an existing generic API.
 - Use comments to explain invariants and domain assumptions. For a stored index, identify the container it references and any sentinel values. For physical or timing quantities, record the units when they are otherwise unclear.

@@ -4,9 +4,9 @@ require 'rouge'
 
 module Rouge
 	module Lexers
-		class Choy < RegexLexer
-			title "Choy"
-			desc "Choy / Bok language"
+		class Bok < RegexLexer
+			title "Bok"
+			desc "Bok / Bok language"
 			tag 'bok'
 			filenames '*.bok'
 

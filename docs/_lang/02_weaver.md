@@ -1,15 +1,15 @@
 ---
-title: Choy
+title: Bok
 author: Edward Bingham
 date: 2024-09-24  #TODO: 2026-01-16, but hacked to order correctly
 category: Language
 layout: post
 ---
 
-This document describes the desired minimal functionality for the Choy language for
+This document describes the desired minimal functionality for the Bok language for
 v1.0.0 of Bok.
 
-Choy is a hardware description language whose mission is to make it easy for
+Bok is a hardware description language whose mission is to make it easy for
 software engineers to design high-quality complex computer architectures. It
 balances three core building-blocks: Behavior, Structure, and Types.
 
@@ -90,7 +90,7 @@ b = sqrt(a)
 
 ### Built-in Types
 
-Choy has a small set of built-in types:
+Bok has a small set of built-in types:
 - `wire` represents a single wire with two potential values `vdd` and `gnd`
 - `bool` represents a boolean value
 - `fixed<width, offset>` represents a two's complement binary coded fixed-point value with offset and width in bits
@@ -162,15 +162,15 @@ x = A
 
 ### Validity and Truthiness
 
-Choy is designed to make no implicit assumptions about timing other than the
+Bok is designed to make no implicit assumptions about timing other than the
 Isochronic Fork Assumption required by Quasi-Delay Insensitive design. However,
-Choy may compile to different backends that introduce assumptions. For
-example, Choy may compile to Verilog, making the clocked timing assumption in
-the process. This allows Choy to generalize to many different types of
+Bok may compile to different backends that introduce assumptions. For
+example, Bok may compile to Verilog, making the clocked timing assumption in
+the process. This allows Bok to generalize to many different types of
 systems and behaviors by explicitly the necessary assumptions. To support this,
 we must introduce the concept of Validity.  
 
-All variables in Choy implicitly keep track of whether they store a valid
+All variables in Bok implicitly keep track of whether they store a valid
 value. Below, `a` is valid, `b` is null.
 
 ```bok
@@ -283,7 +283,7 @@ if x == 3 {
 }
 ```
 
-Keep in mind that the if-statement in Choy is blocking and there is no
+Keep in mind that the if-statement in Bok is blocking and there is no
 `else`. This is unlike if statements in any other language.
 
 While loops are inherently truthy, and the following example loops until
@@ -320,7 +320,7 @@ a = 5
 b = 2
 ```
 
-Choy also has parallel composition represented by the `and` operator. In the
+Bok also has parallel composition represented by the `and` operator. In the
 following example, `a` is assigned to `5` and `b` is assigned to `2` in any
 order or even simultaneously.
 

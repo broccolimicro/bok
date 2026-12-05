@@ -1,6 +1,6 @@
 # Bok &nbsp; [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13992088.svg)](https://doi.org/10.5281/zenodo.13992088) [![Documentation](https://img.shields.io/badge/Documentation-blue.svg)](https://broccolimicro.github.io/bok) [![Tests](https://github.com/broccolimicro/bok/actions/workflows/test.yml/badge.svg)](https://github.com/broccolimicro/bok/actions/workflows/test.yml) [![Release](https://github.com/broccolimicro/bok/actions/workflows/release.yml/badge.svg)](https://github.com/broccolimicro/bok/actions/workflows/release.yml)
 
-Bok is a circuit compiler for a language called Choy. The goal is to make it
+Bok is a circuit compiler for a language called Bok. The goal is to make it
 easy to design complex computer architectures that are both performant and
 energy efficient.
 

@@ -1,5 +1,5 @@
 ---
-title: Choy Hardware Description Language
+title: Bok Hardware Description Language
 author: Edward Bingham
 date: 2026-01-15
 layout: post
@@ -21,7 +21,7 @@ func fetch(chan<void> Inc; chan<uint<32> > Jmp) chan<uint<32> > Addr {
 }
 ```
 
-Choy is a hardware description language whose mission is to help software
+Bok is a hardware description language whose mission is to help software
 engineers design complex hardware systems without the need for deep hardware
 expertise.
 
@@ -32,17 +32,17 @@ expertise.
 4. Read [Explanations](./explain/index) to deepen your understanding
 
 ### [Tutorials](./tutorial/index)
-Welcome to the Choy tutorials! These step-by-step guides will teach you how
-to use Choy to design hardware. Tutorials are designed to be completed in
+Welcome to the Bok tutorials! These step-by-step guides will teach you how
+to use Bok to design hardware. Tutorials are designed to be completed in
 order. Each tutorial builds on concepts from previous ones.
 
-1. [**Getting Started with Choy**](./tutorial/01-getting-started) - Learn the basics: write your first Choy program, understand the toolchain, and see your code in action.
-2. [**Building Your First Process**](./tutorial/02-first-process) - Create a simple process that demonstrates basic Choy concepts: variables, loops, and channel communication.
+1. [**Getting Started with Bok**](./tutorial/01-getting-started) - Learn the basics: write your first Bok program, understand the toolchain, and see your code in action.
+2. [**Building Your First Process**](./tutorial/02-first-process) - Create a simple process that demonstrates basic Bok concepts: variables, loops, and channel communication.
 3. [**Working with Channels**](./tutorial/03-channels) - Learn how processes communicate using channels, including sending, receiving, and waiting for data.
 4. [**Building a Complete Circuit**](./tutorial/04-complete-circuit) - Put it all together: create a functional circuit using processes, channels, and custom types.
 
 ### [Reference](./reference/index)
-This is the complete technical reference for the Choy hardware description
+This is the complete technical reference for the Bok hardware description
 language. Use this when you need to look up syntax, operators, types, or
 language features.
 
@@ -52,10 +52,10 @@ language features.
 
 ### [Design Philosophy](./explain/index)
 This section provides conceptual background, design rationale, and deeper
-understanding of Choy's architecture and design decisions. These explanations
+understanding of Bok's architecture and design decisions. These explanations
 help you understand *why* things are the way they are.
 
-1. [**Design Philosophy**](./explain/index) - The core principles that guide Choy's design
+1. [**Design Philosophy**](./explain/index) - The core principles that guide Bok's design
 2. [**Validity and Truthiness**](./explain/02-validity-truthiness) - Why validity exists and how it enables flexible timing
 3. [**Composition Model**](./explain/03-composition-model) - The rationale behind parallel, sequential, and choice composition operators
 4. [**Processes and Message Passing**](./explain/04-process-architecture) - Why processes have perpetual loops and how they map to hardware

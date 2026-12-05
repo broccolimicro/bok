@@ -1,25 +1,25 @@
 ---
-title: Getting Started with Choy
+title: Getting Started with Bok
 category: Tutorials
 author: Edward Bingham
 date: 2026-01-15
 layout: post
 ---
 
-In this tutorial, you'll write your first Choy program, set up a project, and
-learn the basics of the Choy toolchain.
+In this tutorial, you'll write your first Bok program, set up a project, and
+learn the basics of the Bok toolchain.
 
 ## What You'll Learn
 
 - How to install Bok
-- How to set up a Choy project
-- Basic Choy syntax
+- How to set up a Bok project
+- Basic Bok syntax
 - How to compile and simulate your code
-- The structure of a simple Choy program
+- The structure of a simple Bok program
 
 ## Step 1: Install Bok
 
-Bok is the circuit compiler for Choy. Install it using the install script:
+Bok is the circuit compiler for Bok. Install it using the install script:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/broccolimicro/bok/refs/heads/main/install.sh | bash
@@ -38,7 +38,7 @@ You should see the Bok help text with available commands.
 
 ## Step 2: Initialize a Project
 
-First, let's create a new Choy project. Open a terminal and navigate to where
+First, let's create a new Bok project. Open a terminal and navigate to where
 you want to create your project:
 
 ```bash
@@ -95,7 +95,7 @@ wrapping back to 0 after 255.
 
 ## Step 4: Build Your Program
 
-Compile your Choy program using Bok:
+Compile your Bok program using Bok:
 
 ```bash
 bok build
@@ -142,7 +142,7 @@ bok show "top:Counter(chan)"
 
 ## What's Next?
 
-You've created your first Choy process! In the next tutorial, we'll:
+You've created your first Bok process! In the next tutorial, we'll:
 - Learn about receiving data on channels
 - Create processes that communicate with each other
 - Build more complex behaviors
@@ -155,6 +155,6 @@ Continue to [Building Your First Process](./first-process) to learn more.
 - **Channels** (`chan`) are used to send data between processes
 - **Function syntax**: `func name(chan Input1, Input2) chan Output` - input channels before return type, output channel as return type
 - **Variables** declared before the loop are initialized during reset
-- **`bok build`** compiles your Choy code into hardware (looks for `top.bok` by default)
+- **`bok build`** compiles your Bok code into hardware (looks for `top.bok` by default)
 - **Output files** are placed in `build/rtl/` for Verilog or `build/ckt/` for production rules
 - **`bok mod show`** lists all modules and functions in your project

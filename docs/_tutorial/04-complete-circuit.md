@@ -285,7 +285,7 @@ func pipeline_with_feedback(chan<input> in, chan<output> out) {
 ## What You've Accomplished
 
 Congratulations! You've now:
-- Written Choy processes
+- Written Bok processes
 - Used channels for communication
 - Defined custom types
 - Composed complete systems
@@ -297,7 +297,7 @@ Now that you've completed the tutorials:
 
 1. **Explore the Reference** - Deep dive into language features
 2. **Read How-to Guides** - Learn specific techniques
-3. **Study Explanations** - Understand the "why" behind Choy
+3. **Study Explanations** - Understand the "why" behind Bok
 4. **Build Your Own** - Start designing your hardware!
 
 ## Additional Resources

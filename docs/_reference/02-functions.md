@@ -6,7 +6,7 @@ date: 2026-01-15
 layout: post
 ---
 
-`func` in Choy can represent one of two things:
+`func` in Bok can represent one of two things:
 - a transient function that returns a value or values.
 - a persistent process that communicates across channels.
 
@@ -144,7 +144,7 @@ if x == 3 {
 }
 ```
 
-**Important**: The `if` statement in Choy is **blocking** and there is **no
+**Important**: The `if` statement in Bok is **blocking** and there is **no
 `else`**. This is unlike if statements in any other language.
 
 ### `while` - Truthiness-Based Loop

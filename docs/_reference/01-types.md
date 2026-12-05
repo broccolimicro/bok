@@ -54,7 +54,7 @@ op.rs    // Access the rs field
 x.mybool // Access the mybool field
 ```
 
-Choy has a small set of built-in types for representing hardware signals and data.
+Bok has a small set of built-in types for representing hardware signals and data.
 
 ### `wire`
 
@@ -208,7 +208,7 @@ Operators are listed in descending precedence (highest to lowest).
 
 ## Validity
 
-All variables in Choy implicitly keep track of whether they store a valid value. A variable can be made invalid (null) using the `-` operator:
+All variables in Bok implicitly keep track of whether they store a valid value. A variable can be made invalid (null) using the `-` operator:
 
 ```bok
 var fixed<16,-4> a, b

@@ -1,5 +1,5 @@
 " Vim syntax file
-" Language:	Choy
+" Language:	Bok
 " Maintainer:	Ned Bingham
 " Latest Revision: 26 April 2025
 

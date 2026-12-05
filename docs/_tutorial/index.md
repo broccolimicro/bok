@@ -6,12 +6,12 @@ date: 2026-01-14
 layout: post
 ---
 
-Welcome to the Choy tutorials! These step-by-step guides will teach you how
-to use Choy to design hardware. Tutorials are designed to be completed in
+Welcome to the Bok tutorials! These step-by-step guides will teach you how
+to use Bok to design hardware. Tutorials are designed to be completed in
 order. Each tutorial builds on concepts from previous ones.
 
-1. [**Getting Started with Choy**](./01-getting-started) - Learn the basics: write your first Choy program, understand the toolchain, and see your code in action.
-2. [**Building Your First Process**](./02-first-process) - Create a simple process that demonstrates basic Choy concepts: variables, loops, and channel communication.
+1. [**Getting Started with Bok**](./01-getting-started) - Learn the basics: write your first Bok program, understand the toolchain, and see your code in action.
+2. [**Building Your First Process**](./02-first-process) - Create a simple process that demonstrates basic Bok concepts: variables, loops, and channel communication.
 3. [**Working with Channels**](./03-channels) - Learn how processes communicate using channels, including sending, receiving, and waiting for data.
 4. [**Building a Complete Circuit**](./04-complete-circuit) - Put it all together: create a functional circuit using processes, channels, and custom types.
 

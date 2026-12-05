@@ -7,7 +7,7 @@ layout: post
 ---
 
 In this tutorial, you'll build a more complex process that receives data,
-processes it, and sends results. This demonstrates the core concepts of Choy
+processes it, and sends results. This demonstrates the core concepts of Bok
 processes.
 
 ## What You'll Learn
@@ -181,7 +181,7 @@ which will create
 
 - **`In.recv()`** receives and removes data from a channel
 - **Processes can be composed** by connecting their channels
-- **Multiple processes run in parallel** in Choy
+- **Multiple processes run in parallel** in Bok
 
 ## What's Next?
 

@@ -21,9 +21,9 @@ different frequencies. Communication between them happens over asynchronous
 networks that are hard to reason about. Interfacing with analog systems or
 non-standard logic families often means falling back to black-box models.
 
-**Choy takes a different approach.**
+**Bok takes a different approach.**
 
-Instead of starting with a clock, Choy starts with the minimum timing
+Instead of starting with a clock, Bok starts with the minimum timing
 assumption needed to express computation at all. Stronger timing assumptions
 can then be added later. This allows the same program to target multiple
 backends, each with a different timing model.
@@ -32,13 +32,13 @@ In a clocked system, the clock answers a basic question for you: “Is this data
 valid right now?” If the answer is “no”, designers add explicit flow-control
 signals like valid-ready to handle stalls and backpressure.
 
-But Choy does not assume a clock. So how do you say “this value isn’t ready
+But Bok does not assume a clock. So how do you say “this value isn’t ready
 yet” or “this computation hasn’t finished” without baking in a specific timing
 model?
 
 ## The Solution: Validity
 
-In Choy, *every variable tracks whether it currently has a meaningful value.*
+In Bok, *every variable tracks whether it currently has a meaningful value.*
 - **Valid**: the variable holds a usable value
 - **Null**: the variable does not have a value (yet, or anymore)
 
@@ -48,7 +48,7 @@ For a software engineer, validity is similar to pointers. A pointer may be
 For a hardware engineer, validity is like the `valid` signal in a val-rdy or
 AXI-style interface. The data bus is only meaningful when valid is asserted.
 
-The key difference is that in Choy, **this applies to every value**, not just
+The key difference is that in Bok, **this applies to every value**, not just
 channels or interfaces.
 
 For example, a `bool` has three possible states:
@@ -72,10 +72,10 @@ well-defined order. Parallelism exists, but only through heavy abstractions
 like threads, locks, shared memory, and cache coherence. In that world,
 validity is not used to coordinate access to shared resources.
 
-Choy describes hardware.
+Bok describes hardware.
 
 In hardware, parallelism is the default, and it is extremely fine-grained.
-Signals are shared at the level of individual wires. Validity is how Choy
+Signals are shared at the level of individual wires. Validity is how Bok
 coordinates access to those wires without locks, mutexes, or global ordering.
 
 Truthiness serves a different role.
@@ -101,7 +101,7 @@ meaningful result.
 If `error_flag` is `null`, the operation has not completed yet. It may still
 produce an error.
 
-By separating validity from truthiness, Choy lets you distinguish between
+By separating validity from truthiness, Bok lets you distinguish between
 “false” and “not finished” without assuming anything about how long the
 operation takes.
 
@@ -180,7 +180,7 @@ await C {
 ```
 
 Internally, conditions are evaluated as a result of a transition on a single
-wire. Choy uses two built-in functions.
+wire. Bok uses two built-in functions.
 
 - `valid(x)` evaluates to `vdd` when `x` is valid and `gnd` otherwise. `await
   x` waits for `valid(x)`
@@ -241,6 +241,6 @@ these actions safely in parallel.
 Without validity, this would require mutexes or explicit synchronization logic.
 With validity, coordination is implicit, local, and hardware-native.
 
-Validity is not just a feature of Choy. It is the foundation that allows
+Validity is not just a feature of Bok. It is the foundation that allows
 parallel hardware behavior to be expressed clearly, safely, and without
 assuming a specific timing model.

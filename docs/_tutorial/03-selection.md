@@ -1,5 +1,5 @@
 ---
-title: Selection and Choice in Choy
+title: Selection and Choice in Bok
 category: Tutorials
 author: Edward Bingham
 date: 2026-01-18
@@ -7,7 +7,7 @@ layout: post
 ---
 
 In this tutorial, you'll learn how to control **which operations execute and
-when** using Choy's selection and choice operators. We'll write executable
+when** using Bok's selection and choice operators. We'll write executable
 programs demonstrating `if`, `await`, `or`, and `xor`.
 
 ## What You'll Learn
