@@ -1,17 +1,47 @@
 # Bok &nbsp; [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13992088.svg)](https://doi.org/10.5281/zenodo.13992088) [![Documentation](https://img.shields.io/badge/Documentation-blue.svg)](https://broccolimicro.github.io/bok) [![Tests](https://github.com/broccolimicro/bok/actions/workflows/test.yml/badge.svg)](https://github.com/broccolimicro/bok/actions/workflows/test.yml) [![Release](https://github.com/broccolimicro/bok/actions/workflows/release.yml/badge.svg)](https://github.com/broccolimicro/bok/actions/workflows/release.yml)
 
-Bok is a circuit compiler for a language called Bok. The goal is to make it
-easy to design complex computer architectures that are both performant and
-energy efficient.
+# Bok
 
-![BokArchitecture](https://github.com/user-attachments/assets/5a34cbb4-41bf-492b-bc20-511102e78537)
+**Write code, Build hardware.**
+
+Bok is an open-source programming language and compiler that makes designing
+chips feel like writing software. Instead of writing programs for a fixed
+processor, Bok lets you compile your programs into digital circuits that can
+run directly on an FPGA or form the basis of a custom chip.
+
+Custom hardware can deliver exceptional performance and energy efficiency,
+particularly for problems that conventional CPUs and GPUs cannot efficiently
+solve. However, designing hardware requires specialized knowledge, and even
+simple algorithms can require complex circuits. Bok aims to remove these
+barriers.
+
+Unlike traditional hardware description languages such as Verilog and VHDL, Bok
+lets you express computations without manually managing clock cycles, state
+machines, and control signals. Unlike conventional high-level synthesis tools,
+Bok does not impose a sequential software execution model on hardware. Its
+programming model is built around the natural properties of digital circuits:
+
+- **Native parallelism:** Express sequential and concurrent computations directly.
+- **Timing independence:** Describe what a computation does independently of when it completes.
+- **Communicating processes:** Build complex systems from independent processes that exchange data.
+- **Flexible abstraction:** Combine high-level algorithms with precise control over circuit implementation.
+- **Compiler-driven optimization:** Give the compiler the information it needs to automate parallelization, pipelining, and control circuit generation.
+
+For software engineers, Bok offers a familiar entry point into hardware design
+without requiring years of digital design experience. For FPGA developers, Bok
+provides a higher level of abstraction without giving up control over the
+underlying hardware.
+
+The goal is not to make hardware behave more like software. It is to make
+hardware as easy to design, modify, and reuse as software while preserving the
+advantages that make custom hardware valuable.
 
 ## Table of Contents
 1. [Install](#install)
-1. [Function Example](#function_example)
-1. [Protocol Example](#protocol_example)
-3. [Build From Source](#build)
-2. [Development Status](#status)
+1. [Compile to Verilog for an FPGA](#compile-to-verilog-for-an-fpga)
+1. [Wire-Level QDI Example](#wire-level-qdi-example)
+1. [Build and Install From Source](#build)
+1. [Run Tests](#run-tests)
 
 <a name="install"></a>
 ## Install
@@ -21,27 +51,19 @@ This install script downloads the appropriate binaries for your system and place
 curl -sL https://raw.githubusercontent.com/broccolimicro/bok/refs/heads/main/install.sh | sudo bash
 ```
 
-## Examples
-
-Bok has two separate backends. One compiles from a data-level specification to
-verilog and the other compiles from a wire-level specification to QDI circuits
-in a spice netlist. On the frontend, these two backends are accessible through
-different "dialects". Below we show two different examples with these flows.
-It is our long-term goal to unify these backends to be able to select the
-timing model when compiling. See [Development Status](#status) for more
-information.
-
 <a name="function_example"></a>
-### Function Example
+## Compile to Verilog for an FPGA
 
-Start by creating your project directory and initializing your project.
+Create a project and initialize its module.
 ```
 $ mkdir mychip
 $ cd mychip
 $ bok mod init mychip
 ```
 
-Then add `src/top.bok` with the following.
+Put the following functions in `src/top.bok`. The adder reads two input
+channels and sends their sum. The splitter uses a control channel to route
+each input value to one of two output channels.
 ```
 func add(chan A, B; chan S) {
 	while {
@@ -60,15 +82,23 @@ func split(chan C; chan L; chan A, B) {
 }
 ```
 
-And then build your chip, creating `build/src/split.v` and `build/src/add.v`.
+Generate Verilog RTL.
 ```
 $ bok build
 ```
 
-<a name="protocol_example"></a>
-### Protocol Example
+The build produces `build/src/add.v` and `build/src/split.v`. Use those
+modules in your FPGA project and run synthesis, placement, routing, and
+bitstream generation with your FPGA toolchain.
 
-Now we're going to edit `src/top.bok` putting the following at the top.
+<a name="protocol_example"></a>
+## Wire-Level QDI Example
+
+Bok can also compile an explicit wire-level protocol to production rules,
+a SPICE netlist, and layout for a QDI circuit. This example adds a
+weak-conditioned half-buffer protocol to the project above.
+
+Add the following import at the top of `src/top.bok`.
 ```
 import "buffer"
 ```
@@ -127,7 +157,7 @@ top:add(chan,chan,chan)
 top:split(chan,chan,chan,chan)
 ```
 
-We can build just the wchb1b, producing `build/ckt/wchb1b.prs`.
+Build just the protocol to produce `build/src/wchb1b.prs`.
 ```
 $ bok build "buffer:wchb1b()"
 $ cat build/src/wchb1b.prs
@@ -154,9 +184,9 @@ v0->L.f'1-
 ~v0->L.f'1+
 ```
 
-And you can keep doing that with each build result.
+You can also pass the generated production rules back to Bok.
 ```
-$ bok build build/ckt/wchb1b.prs
+$ bok build build/src/wchb1b.prs
 ```
 
 Or we can build the whole project again, synthesizing a layout for the `wchb1b`.
