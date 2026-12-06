@@ -108,7 +108,7 @@
 //}
 
 
-func decomp_Q1(chan A, B, C, X) {
+func decomp_Q1(chan A, B, C, X, D) {
 	var fixed a,b,c,d,y,_
 
 	while {

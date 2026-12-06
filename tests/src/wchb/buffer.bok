@@ -1,5 +1,6 @@
 func buffer_e(fixed Lr; wire Le; fixed Rr; wire Re) {
 	region 1 {
+		var int i
 		Lr- and i = 0
 		await Le
 		while {
