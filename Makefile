@@ -1,9 +1,18 @@
-.PHONY: gdstk googletest lib install coverage-all coverage-collect coverage-report
+.PHONY: all configure gdstk googletest lib test check clean install coverage-all coverage-collect coverage-report
+
+CMAKE ?= cmake
+CTEST ?= ctest
+CMAKE_BUILD_DIR ?= build-cmake
+CMAKE_GENERATOR ?= Ninja
+CMAKE_BUILD_TYPE ?= RelWithDebInfo
+CMAKE_ARGS ?=
 
 ifeq ($(OS),Windows_NT)
     UNAME_S := $(OS)
+    BOK_EXE := bok.exe
 else
     UNAME_S := $(shell uname -s)
+    BOK_EXE := bok
 endif
 
 # Use + instead of spaces in the below list
@@ -51,7 +60,7 @@ MAINTAINER_NAME = "$(shell git config user.name)"
 MAINTAINER_EMAIL = "$(shell git config user.email)"
 
 all: lib
-	cp bin/ckt/bok .
+	$(CMAKE) -E copy_if_different bin/ckt/$(BOK_EXE) .
 
 version:
 	@git fetch --tags --no-recurse-submodules
@@ -94,37 +103,29 @@ macos: lib
 	cp -r tech bok-macos/share/tech
 	tar -czvf bok-macos.tar.gz bok-macos
 
-lib: gdstk
-	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; $(MAKE) VERSION="v$(shell cat VERSION)" -s $(MAKE_FLAGS) -C $(subst +, ,$(item));)
+configure:
+	@if test -f "$(CMAKE_BUILD_DIR)/CMakeLists.txt" || \
+		{ test -f "$(CMAKE_BUILD_DIR)/Makefile" && ! grep -q '^# CMAKE generated file:' "$(CMAKE_BUILD_DIR)/Makefile"; }; then \
+		echo "Refusing to configure CMake in a source directory: $(CMAKE_BUILD_DIR)" >&2; \
+		exit 1; \
+	fi
+	$(CMAKE) -S . -B "$(CMAKE_BUILD_DIR)" -G "$(CMAKE_GENERATOR)" -DCMAKE_BUILD_TYPE="$(CMAKE_BUILD_TYPE)" $(CMAKE_ARGS)
+
+lib: configure
+	$(CMAKE) --build "$(CMAKE_BUILD_DIR)" --target bok
+	$(CMAKE) -E copy_if_different "$(CMAKE_BUILD_DIR)/bin/ckt/$(BOK_EXE)" "bin/ckt/$(BOK_EXE)"
 
 wasm:
 	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; $(MAKE) VERSION="v$(shell cat VERSION)" -s $(MAKE_FLAGS) -C $(subst +, ,$(item)) wasm;)
 
-test: googletest
-	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; $(MAKE) -s $(MAKE_FLAGS) -C $(subst +, ,$(item)) test;)
+test: configure
+	$(CMAKE) --build "$(CMAKE_BUILD_DIR)"
 
-ifeq ($(UNAME_S),Darwin)
-gdstk:
-	grep "CMAKE_OSX_DEPLOYMENT_TARGET" lib/gdstk/Makefile || ( \
-		mv lib/gdstk/Makefile lib/gdstk/Makefile_old; \
-		sed 's/Ninja/Ninja \-DCMAKE_OSX_DEPLOYMENT_TARGET\=15\.0/g' lib/gdstk/Makefile_old > lib/gdstk/Makefile; \
-		mv lib/gdstk/CMakeLists.txt lib/gdstk/CMakeLists.txt_old; \
-		sed 's/-mmacosx-version-min\=[0-9][0-9]\.[0-9]/-mmacosx-version-min\=15\.0/g' lib/gdstk/CMakeLists.txt_old > lib/gdstk/CMakeLists.txt)
-	$(MAKE) -s $(MAKE_FLAGS) -C lib/gdstk lib
-else ifeq ($(UNAME_S),Windows_NT)
-gdstk:
-	grep "CMAKE_PREFIX_PATH" lib/gdstk/Makefile || ( \
-		mv lib/gdstk/Makefile lib/gdstk/Makefile_old; \
-		sed 's/Ninja/Ninja \-DCMAKE_PREFIX_PATH\="\/mingw64\/"/g' lib/gdstk/Makefile_old > lib/gdstk/Makefile)
-	$(MAKE) -s $(MAKE_FLAGS) -C lib/gdstk lib
-else
-gdstk:
-	$(MAKE) -s $(MAKE_FLAGS) -C lib/gdstk lib
-endif
+gdstk: configure
+	$(CMAKE) --build "$(CMAKE_BUILD_DIR)" --target gdstk
 
-googletest:
-	mkdir -p googletest/build; cd googletest/build; cmake .. -DBUILD_GMOCK=OFF
-	$(MAKE) -s $(MAKE_FLAGS) -C googletest/build
+googletest: configure
+	$(CMAKE) --build "$(CMAKE_BUILD_DIR)" --target gtest_main
 
 coverage: coverage-collect
 	genhtml coverage_merged.info --output-directory coverage_report_all
@@ -143,11 +144,12 @@ coverage-collect: coverage-build
 coverage-build:
 	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; $(MAKE) -s $(MAKE_FLAGS) -C $(subst +, ,$(item)) COVERAGE=1;)
 
-check:	
-	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; ./$(subst +, ,$(item))/test;)
+check: test
+	$(CTEST) --test-dir "$(CMAKE_BUILD_DIR)" --output-on-failure
 
 clean:
-	@$(foreach item,$(LIBS),echo "$(subst +, ,$(item))"; $(MAKE) -s $(MAKE_FLAGS) -C $(subst +, ,$(item)) clean;)
+	@if test -f "$(CMAKE_BUILD_DIR)/CMakeCache.txt"; then $(CMAKE) --build "$(CMAKE_BUILD_DIR)" --target clean; fi
+	$(CMAKE) -E rm -f "bin/ckt/$(BOK_EXE)" "$(BOK_EXE)"
 ifeq ($(UNAME_S),Darwin)
 	rm -rf bok-macos bok-macos.tar.gz
 endif

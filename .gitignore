@@ -3,6 +3,14 @@ sim_build
 _site
 coverage_merged.info
 coverage_report_all
+build-cmake/
+CMakeFiles/
+CMakeCache.txt
+CTestTestfile.cmake
+DartConfiguration.tcl
+cmake_install.cmake
+compile_commands.json
+install_manifest.txt
 Gemfile.lock
 bok.mod
 __pycache__
@@ -17,3 +25,4 @@ bok
 *.gtkw
 *.png
 *.jpg
+result

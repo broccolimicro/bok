@@ -1,117 +1,153 @@
 [submodule "lib/parse"]
 	path = lib/parse
 	url = https://github.com/broccolimicro/parse.git
+	branch = feature/cmake-module
 [submodule "lib/parse_prs"]
 	path = lib/parse_prs
 	url = https://github.com/broccolimicro/parse_prs
+	branch = feature/cmake-module
 [submodule "lib/parse_expression"]
 	path = lib/parse_expression
 	url = https://github.com/broccolimicro/parse_expression.git
+	branch = feature/cmake-module
 [submodule "lib/parse_astg"]
 	path = lib/parse_astg
 	url = https://github.com/broccolimicro/parse_astg.git
+	branch = feature/cmake-module
 [submodule "lib/prs"]
 	path = lib/prs
 	url = https://github.com/broccolimicro/prs.git
+	branch = feature/cmake-module
 [submodule "lib/petri"]
 	path = lib/petri
 	url = https://github.com/broccolimicro/petri.git
+	branch = feature/cmake-module
 [submodule "lib/hse"]
 	path = lib/hse
 	url = https://github.com/broccolimicro/hse.git
+	branch = feature/cmake-module
 [submodule "lib/common"]
 	path = lib/common
 	url = https://github.com/broccolimicro/common.git
+	branch = feature/cmake-module
 [submodule "lib/boolean"]
 	path = lib/boolean
 	url = https://github.com/broccolimicro/boolean.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_boolean"]
 	path = lib/interpret_boolean
 	url = https://github.com/broccolimicro/interpret_boolean.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_hse"]
 	path = lib/interpret_hse
 	url = https://github.com/broccolimicro/interpret_hse.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_prs"]
 	path = lib/interpret_prs
 	url = https://github.com/broccolimicro/interpret_prs.git
+	branch = feature/cmake-module
 [submodule "lib/parse_choy"]
 	path = lib/parse_bok
 	url = https://github.com/broccolimicro/parse_choy.git
+	branch = feature/cmake-module
 [submodule "lib/parse_dot"]
 	path = lib/parse_dot
 	url = https://github.com/broccolimicro/parse_dot.git
+	branch = feature/cmake-module
 [submodule "lib/parse_chp"]
 	path = lib/parse_chp
 	url = https://github.com/broccolimicro/parse_chp.git
+	branch = feature/cmake-module
 [submodule "lib/arithmetic"]
 	path = lib/arithmetic
 	url = https://github.com/broccolimicro/arithmetic.git
+	branch = feature/cmake-module
 [submodule "lib/chp"]
 	path = lib/chp
 	url = https://github.com/broccolimicro/chp.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_arithmetic"]
 	path = lib/interpret_arithmetic
 	url = https://github.com/broccolimicro/interpret_arithmetic.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_chp"]
 	path = lib/interpret_chp
 	url = https://github.com/broccolimicro/interpret_chp.git
+	branch = feature/cmake-module
 [submodule "googletest"]
 	path = googletest
 	url = https://github.com/google/googletest.git
 [submodule "lib/parse_spice"]
 	path = lib/parse_spice
 	url = https://github.com/broccolimicro/parse_spice.git
+	branch = feature/cmake-module
 [submodule "bin/ckt"]
 	path = bin/ckt
 	url = https://github.com/broccolimicro/ckt.git
+	branch = feature/cmake-module
 [submodule "lib/sch"]
 	path = lib/sch
 	url = https://github.com/broccolimicro/sch.git
+	branch = feature/cmake-module
 [submodule "lib/phy"]
 	path = lib/phy
 	url = https://github.com/broccolimicro/phy.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_phy"]
 	path = lib/interpret_phy
 	url = https://github.com/broccolimicro/interpret_phy.git
+	branch = feature/cmake-module
 [submodule "lib/gdstk"]
 	path = lib/gdstk
 	url = https://github.com/heitzmann/gdstk.git
 [submodule "lib/interpret_sch"]
 	path = lib/interpret_sch
 	url = https://github.com/broccolimicro/interpret_sch.git
+	branch = feature/cmake-module
 [submodule "lib/parse_cog"]
 	path = lib/parse_cog
 	url = https://github.com/broccolimicro/parse_cog.git
+	branch = feature/cmake-module
 [submodule "lib/flow"]
 	path = lib/flow
 	url = https://github.com/broccolimicro/flow.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_flow"]
 	path = lib/interpret_flow
 	url = https://github.com/broccolimicro/interpret_flow.git
+	branch = feature/cmake-module
 [submodule "lib/parse_verilog"]
 	path = lib/parse_verilog
 	url = https://github.com/broccolimicro/parse_verilog.git
+	branch = feature/cmake-module
 [submodule "lib/choy"]
 	path = lib/bok
 	url = https://github.com/broccolimicro/choy.git
+	branch = feature/cmake-module
 [submodule "bin/studio"]
 	path = bin/studio
 	url = https://github.com/broccolimicro/studio.git
 [submodule "lib/gc"]
 	path = lib/gc
 	url = https://github.com/broccolimicro/gc.git
+	branch = feature/cmake-module
 [submodule "lib/parse_gc"]
 	path = lib/parse_gc
 	url = https://github.com/broccolimicro/parse_gc.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_gc"]
 	path = lib/interpret_gc
 	url = https://github.com/broccolimicro/interpret_gc.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_choy"]
 	path = lib/interpret_bok
 	url = https://github.com/broccolimicro/interpret_choy.git
+	branch = feature/cmake-module
 [submodule "lib/verilog"]
 	path = lib/verilog
 	url = https://github.com/broccolimicro/verilog.git
+	branch = feature/cmake-module
 [submodule "lib/interpret_verilog"]
 	path = lib/interpret_verilog
 	url = https://github.com/broccolimicro/interpret_verilog.git
+	branch = feature/cmake-module
