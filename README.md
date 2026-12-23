@@ -220,7 +220,7 @@ To use Bok from another flake, add it as an input and include its default
 package in your development shell:
 ```nix
 {
-  inputs.bok.url = "github:broccolimicro/bok";
+  inputs.bok.url = "git+https://github.com/broccolimicro/bok?ref=feature/cmake&submodules=1";
 
   outputs = { self, nixpkgs, bok, ... }: {
     devShells.x86_64-linux.default =
