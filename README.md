@@ -207,6 +207,31 @@ $ klayout build/src/project.gds
 
 ![wchb1b](https://github.com/user-attachments/assets/726b96d3-6ebe-49f3-8830-6ac17941b804)
 
+## Nix Development Shell
+
+Enable the `nix-command` and `flakes` experimental features in Nix.
+
+Enter the development shell from this repository with:
+```
+nix develop
+```
+
+To use Bok from another flake, add it as an input and include its default
+package in your development shell:
+```nix
+{
+  inputs.bok.url = "github:broccolimicro/bok";
+
+  outputs = { self, nixpkgs, bok, ... }: {
+    devShells.x86_64-linux.default =
+      let pkgs = import nixpkgs { system = "x86_64-linux"; };
+      in pkgs.mkShell {
+        packages = [ bok.packages.x86_64-linux.default ];
+      };
+  };
+}
+```
+
 <a name="build"></a>
 ## Build and Install
 
