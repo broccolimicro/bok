@@ -43,42 +43,11 @@
             ] ++ lib.optionals stdenv.hostPlatform.isLinux [ ocl-icd ];
             runtimeDependencies = [ pkgs.python3 ];
 
-            dontConfigure = true;
+            cmakeFlags = [ "-DBUILD_TESTING=OFF" ];
             enableParallelBuilding = true;
-            buildPhase = ''
-              runHook preBuild
-              make -j$NIX_BUILD_CORES lib
-              runHook postBuild
-            '';
-            installPhase = ''
-              runHook preInstall
-              install -Dm755 bin/ckt/bok $out/bin/bok
+            postInstall = ''
               mkdir -p "$out/share/bok"
-              cp -R tech "$out/share/bok/tech"
-              cat > "$out/bin/bok-tech-init" <<'EOF'
-              #!${pkgs.runtimeShell}
-              set -eu
-              export PATH="${pkgs.lib.makeBinPath [ pkgs.coreutils ]}:$PATH"
-
-              if [ "$#" -gt 1 ]; then
-                printf 'Usage: bok-tech-init [directory]\n' >&2
-                exit 1
-              fi
-
-              target="''${1:-./tech}"
-              if ! mkdir -- "$target"; then
-                printf 'Could not create %s; choose a new directory in an existing parent.\n' "$target" >&2
-                exit 1
-              fi
-              cp -R -- '@techDir@/.' "$target/"
-              chmod -R u+rwX -- "$target"
-              target=$(cd -- "$target" && pwd -P)
-              printf 'Technology files copied to %s.\n' "$target"
-              printf 'Set BOK_TECH in your shell before running Bok:\n  export BOK_TECH=%q\n' "$target"
-              EOF
-              substituteInPlace "$out/bin/bok-tech-init" --replace-fail '@techDir@' "$out/share/bok/tech"
-              chmod +x "$out/bin/bok-tech-init"
-              runHook postInstall
+              cp -R "${self}/tech" "$out/share/bok/tech"
             '';
             meta = {
               description = "Programming language and compiler for digital circuits";
@@ -95,19 +64,7 @@
         {
           smoke = pkgs.runCommand "bok-smoke-test" { } ''
             ${self.packages.${system}.default}/bin/bok --help | grep -q 'Usage: bok'
-            ${self.packages.${system}.default}/bin/bok-tech-init "tech copy" > init-output
-            test -f "tech copy/bok.py"
-            test -f "tech copy/sky130/tech.py"
-            test -w "tech copy/sky130/cells"
-            grep -q 'export BOK_TECH=' init-output
-            eval "$(tail -n 1 init-output)"
-            test "$BOK_TECH" = "$PWD/tech copy"
-            if ${self.packages.${system}.default}/bin/bok-tech-init "tech copy"; then
-              echo 'bok-tech-init overwrote an existing directory' >&2
-              exit 1
-            fi
-            ln -s "$BOK_TECH" tech
-            export BOK_TECH="$PWD/tech"
+            export BOK_TECH="${self.packages.${system}.default}/share/bok/tech"
             unset LD_LIBRARY_PATH
             export PYTHONDONTWRITEBYTECODE=1
             mkdir project
